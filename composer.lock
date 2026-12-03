@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "50e29622bcbd1c7909bcd4113eac73d0",
+    "content-hash": "7e77e41a81f4207919dd092a8c02a624",
     "packages": [
         {
             "name": "ahinkle/packagist-latest-version",
@@ -9368,7 +9368,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-08T21:09:11+00:00"
+            "time": "2026-10-08T21:09:11+00:00",
+            "published-time": "2026-10-08T21:09:23+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -11698,5 +11699,8 @@
         "ext-json": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "platform-overrides": {
+        "php": "8.5.99"
+    },
+    "plugin-api-version": "2.11.0"
 }

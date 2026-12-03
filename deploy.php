@@ -20,6 +20,7 @@ set('allow_anonymous_stats', false);
 host('production')
     ->setHostname('100.70.13.88')
     ->setRemoteUser('deploy')
+    ->set('bin/php', '/usr/bin/php8.6')
     ->set('deploy_path', '/var/www/phpschool.io');
 
 // Install composer dependencies for the new release.
