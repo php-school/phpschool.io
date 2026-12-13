@@ -13,7 +13,7 @@ class Contributors
     public function __invoke(Request $request, Response $response): Response
     {
         /** @var array<string, array{username: string, contributions: int, profilePic: string, profile: string}> $data */
-        $data = json_decode((string) file_get_contents(__DIR__ . '/../../var/contributors.json'));
+        $data = json_decode((string) @file_get_contents(__DIR__ . '/../../var/contributors.json')) ?? [];
         return $this->withJson($data, $response);
     }
 }
