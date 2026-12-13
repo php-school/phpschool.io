@@ -11,7 +11,6 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\ORMSetup;
 use Doctrine\ORM\Tools\Console\ConsoleRunner;
 use Doctrine\ORM\Tools\Console\EntityManagerProvider\SingleManagerProvider;
-use Github\AuthMethod;
 use Github\Client;
 use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
 use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
@@ -207,7 +206,7 @@ return [
         return new DownloadComposerPackageList($c->get('guzzle.packagist'), $c->get(LoggerInterface::class));
     },
     SyncContributors::class => function (ContainerInterface $c): SyncContributors {
-        return new SyncContributors($c->get(Client::class), $c->get(LoggerInterface::class));
+        return new SyncContributors(new Client(), $c->get(LoggerInterface::class));
     },
 
     TrackDownloads::class => function (ContainerInterface $c): TrackDownloads {
@@ -232,13 +231,6 @@ return [
             $c->get('config')['slackInviteApiToken'],
             $c->get(LoggerInterface::class),
         );
-    },
-
-    Client::class => function (ContainerInterface $c): Client {
-        $client = new Client();
-        $client->authenticate($c->get('config')['github']['token'], AuthMethod::ACCESS_TOKEN);
-
-        return $client;
     },
 
     Github::class => function (ContainerInterface $c): Github {
@@ -567,7 +559,6 @@ return [
         'github' => [
             'clientId' => $_ENV['GITHUB_CLIENT_ID'],
             'clientSecret' => $_ENV['GITHUB_CLIENT_SECRET'],
-            'token' => $_ENV['GITHUB_TOKEN'],
         ],
 
         'jwtSecret' => $_ENV['JWT_SECRET'],

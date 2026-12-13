@@ -8,7 +8,7 @@ set('application', 'phpschool');
 set('repository', 'git@github-phpschool:php-school/phpschool.io.git');
 set('branch', 'master');
 
-set('shared_files', ['.env', 'public/workshops.json']);
+set('shared_files', ['.env', 'public/workshops.json', 'var/contributors.json']);
 set('shared_dirs', ['var/logs', 'public/uploads']);
 set('writable_dirs', ['var/logs', 'public/uploads']);
 set('writable_use_sudo', true);
@@ -53,6 +53,10 @@ task('deploy:generate-blog', function () {
     run('cd {{release_path}} && {{bin/php}} bin/app generate-blog');
 })->desc('Generate the blog');
 
+task('deploy:sync-contributors', function () {
+    run('cd {{release_path}} && {{bin/php}} bin/app sync-contributors');
+})->desc('Download the contributors list');
+
 // Full deploy flow.
 task('deploy', [
     'deploy:prepare',
@@ -60,6 +64,7 @@ task('deploy', [
     'deploy:clear-cache',
     'deploy:schema-update',
     'deploy:generate-blog',
+    'deploy:sync-contributors',
     'deploy:build-runtime-images',
     'deploy:build-frontend',
     'deploy:publish',
